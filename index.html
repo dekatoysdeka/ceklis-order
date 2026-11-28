@@ -18,7 +18,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
 
     /* Login Overlay */
     #loginScreen {
@@ -42,13 +42,7 @@
     }
     .login-box h2 { margin-bottom: 6px; font-size: 1.3rem; }
     .login-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
-    .pin-input {
-      text-align: center;
-      font-size: 1.4rem;
-      letter-spacing: 6px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
+    .pin-input { text-align: center; font-size: 1.4rem; letter-spacing: 6px; font-weight: 700; margin-bottom: 14px; }
 
     header {
       background: var(--primary);
@@ -65,15 +59,7 @@
     header h1 { font-size: 1.05rem; font-weight: 700; }
     .user-pill { font-size: 0.75rem; opacity: 0.9; display: block; font-weight: 400; }
     .header-btns { display: flex; gap: 6px; }
-    .btn-hdr {
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
+    .btn-hdr { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
 
     .tabs {
       display: flex;
@@ -82,17 +68,20 @@
       position: sticky;
       top: 56px;
       z-index: 40;
+      overflow-x: auto;
     }
     .tab-btn {
       flex: 1;
+      min-width: 72px;
       padding: 11px 4px;
       border: none;
       background: none;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       border-bottom: 3px solid transparent;
+      white-space: nowrap;
     }
     .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
 
@@ -106,11 +95,66 @@
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #fff;
       color: var(--text);
     }
     select:focus, input:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    /* Cek Cepat Styles */
+    .quick-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .quick-item.checked {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .quick-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .quick-info { flex: 1; min-width: 0; cursor: pointer; }
+    .quick-title { font-weight: 700; font-size: 0.94rem; color: var(--text); word-wrap: break-word; }
+    .quick-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .quick-qty-wrap { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .quick-qty-input {
+      width: 62px;
+      padding: 6px 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .quick-floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+      z-index: 60;
+      display: none;
+    }
+    .quick-floating-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
     /* Group Order Card */
     .order-group {
@@ -134,16 +178,7 @@
       color: var(--muted);
     }
     .order-group-id { font-weight: 700; color: var(--primary); }
-    .btn-add-to-order {
-      background: #dbeafe;
-      color: var(--primary);
-      border: none;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-add-to-order { background: #dbeafe; color: var(--primary); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .order-item { padding: 14px; border-bottom: 1px solid var(--border); }
     .order-item:last-child { border-bottom: none; }
 
@@ -176,21 +211,8 @@
     .btn-edit-icon { background: #eff6ff; border: 1px solid #bfdbfe; color: var(--primary); padding: 10px 9px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
     .btn-del-icon { background: #fef2f2; border: 1px solid #fecaca; color: var(--danger); padding: 10px 9px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
 
-    /* Banner Sisip Order Lama */
-    .append-banner {
-      background: #eff6ff;
-      border: 1.5px solid var(--primary);
-      color: #1e40af;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-    }
+    .append-banner { background: #eff6ff; border: 1.5px solid var(--primary); color: #1e40af; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; display: none; justify-content: space-between; align-items: center; font-size: 0.85rem; }
 
-    /* Form & Keranjang */
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -208,7 +230,7 @@
     .photo-preview { max-width: 100%; max-height: 180px; border-radius: 8px; margin-top: 6px; display: none; border: 1px solid var(--border); }
 
     .btn-add-cart { width: 100%; padding: 11px; background: #eff6ff; color: var(--primary); border: 2px dashed var(--primary); border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
-    .btn-submit { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn-submit { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 0.96rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
 
     .cart-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
@@ -227,11 +249,9 @@
     .btn-wa { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; text-align: center; text-decoration: none; display: block; }
     .btn-mark { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 
-    /* Kelola List */
     .manage-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); }
     .manage-row:last-child { border-bottom: none; }
 
-    /* Modals */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 150; align-items: center; justify-content: center; padding: 16px; }
     .modal img { max-width: 100%; max-height: 85vh; border-radius: 8px; }
     .modal-card { background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 420px; }
@@ -267,7 +287,8 @@
 
   <nav class="tabs">
     <button class="tab-btn active" id="nav-list" onclick="switchTab('list', this)">📋 Ceklis</button>
-    <button class="tab-btn" id="nav-add" onclick="switchTab('add', this)">➕ Tambah</button>
+    <button class="tab-btn" id="nav-quick" onclick="switchTab('quick', this)">⚡ Cek Cepat</button>
+    <button class="tab-btn" id="nav-add" onclick="switchTab('add', this)">➕ Foto/Baru</button>
     <button class="tab-btn owner-only" id="nav-wa" onclick="switchTab('wa', this)">💬 WA</button>
     <button class="tab-btn owner-only" id="nav-manage" onclick="switchTab('manage', this)">⚙️ Kelola</button>
   </nav>
@@ -292,7 +313,20 @@
       </div>
     </section>
 
-    <!-- TAB 2: FORM TAMBAH ORDER -->
+    <!-- TAB 2: CEK CEPAT DARI MASTER BARANG -->
+    <section id="tab-quick" class="tab-content">
+      <div class="filter-bar">
+        <select id="quickKategori" onchange="renderQuickList()">
+          <option value="ALL">Semua Kategori</option>
+        </select>
+        <input type="text" id="quickSearch" placeholder="🔍 Cari nama / kode..." oninput="renderQuickList()">
+      </div>
+      <div id="quickList">
+        <div class="empty-state">Memuat daftar barang...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FORM TAMBAH BARANG BARU / KAMERA -->
     <section id="tab-add" class="tab-content">
       <div id="appendBanner" class="append-banner">
         <span>📌 Menambah barang ke: <strong id="appendOrderIdText"></strong></span>
@@ -368,7 +402,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: KIRIM WA (OWNER ONLY) -->
+    <!-- TAB 4: KIRIM WA (OWNER ONLY) -->
     <section id="tab-wa" class="tab-content">
       <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
         Klik <strong>🖼️ Kirim Gambar Order</strong> agar supplier langsung melihat daftar + foto kecil tanpa perlu buka Google Drive.
@@ -376,9 +410,8 @@
       <div id="waContainer"></div>
     </section>
 
-    <!-- TAB 4: KELOLA SUPPLIER & KARYAWAN (OWNER ONLY) -->
+    <!-- TAB 5: KELOLA SUPPLIER & KARYAWAN (OWNER ONLY) -->
     <section id="tab-manage" class="tab-content">
-      <!-- Kelola Supplier -->
       <div class="card">
         <h3 style="margin-bottom:10px;">🏪 Kelola Supplier</h3>
         <div class="row-2" style="margin-bottom:8px;">
@@ -389,7 +422,6 @@
         <div id="manageSupList" style="margin-top:12px;"></div>
       </div>
 
-      <!-- Kelola Karyawan -->
       <div class="card">
         <h3 style="margin-bottom:10px;">👥 Kelola Karyawan & Hak Akses</h3>
         <div class="form-group">
@@ -407,6 +439,17 @@
       </div>
     </section>
   </main>
+
+  <!-- FLOATING BAR KIRIM CEK CEPAT -->
+  <div id="quickFloatingBar" class="quick-floating-bar">
+    <div class="quick-floating-inner">
+      <div>
+        <strong id="quickSelectedCount" style="color:var(--primary);">0 barang</strong>
+        <div style="font-size:0.75rem; color:var(--muted);">siap masuk ke orderan</div>
+      </div>
+      <button id="btnKirimQuick" class="btn-submit" style="width:auto; margin-top:0; padding:10px 18px;" onclick="kirimQuickOrder()">🚀 Kirim ke Orderan</button>
+    </div>
+  </div>
 
   <!-- MODAL EDIT BARANG -->
   <div id="editModal" class="modal">
@@ -447,7 +490,6 @@
     </div>
   </div>
 
-  <!-- MODAL ZOOM FOTO -->
   <div id="photoModal" class="modal" onclick="this.style.display='none'">
     <img id="modalImg" src="" alt="Foto Barang">
   </div>
@@ -459,6 +501,7 @@
     let currentUser = null;
     let state = { suppliers: [], masterBarang: [], orders: [], karyawan: [] };
     let cart = [];
+    let quickSelected = {}; // { namaBarang: { item, qty } }
     let targetOrderId = '';
     let compressedPhotoBase64 = '';
 
@@ -471,13 +514,11 @@
       }
     });
 
-    // AUTH / HAK AKSES
     async function doLogin() {
       const pin = document.getElementById('loginPin').value.trim();
       if (!pin) return showToast('Masukkan PIN terlebih dahulu.');
       const btn = document.getElementById('btnLogin');
-      btn.disabled = true;
-      btn.textContent = 'Memeriksa...';
+      btn.disabled = true; btn.textContent = 'Memeriksa...';
 
       try {
         const res = await fetch(API_URL, {
@@ -498,8 +539,7 @@
       } catch (err) {
         showToast('Gagal terhubung ke server.');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Masuk';
+        btn.disabled = false; btn.textContent = 'Masuk';
       }
     }
 
@@ -524,6 +564,10 @@
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
       if (btn) btn.classList.add('active');
+
+      // Tampilkan floating bar hanya di tab Cek Cepat jika ada barang tercentang
+      updateQuickBar(tabName === 'quick');
+      if (tabName === 'quick') renderQuickList();
       if (tabName === 'wa') renderWAGroups();
       if (tabName === 'manage') renderManageLists();
     }
@@ -547,6 +591,7 @@
           state.karyawan = data.karyawan || [];
           populateDropdowns();
           renderOrders();
+          renderQuickList();
           renderWAGroups();
           renderManageLists();
           showToast('Data terbaru dimuat');
@@ -574,6 +619,17 @@
       inSup.innerHTML = `<option value="">-- Belum ditentukan --</option>` +
         state.suppliers.map(s => `<option value="${escapeHtml(s.Nama_Supplier)}">${escapeHtml(s.Nama_Supplier)}</option>`).join('');
       inSup.value = currentInSup || '';
+
+      // Kategori unik untuk tab Cek Cepat
+      const katSet = new Set();
+      state.masterBarang.forEach(b => {
+        if (b.Kategori && String(b.Kategori).trim()) katSet.add(String(b.Kategori).trim());
+      });
+      const qKat = document.getElementById('quickKategori');
+      const curKat = qKat.value;
+      qKat.innerHTML = `<option value="ALL">Semua Kategori (${state.masterBarang.length})</option>` +
+        Array.from(katSet).sort().map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      qKat.value = curKat || 'ALL';
     }
 
     function autoFillSatuan() {
@@ -582,7 +638,143 @@
       if (found && found.Satuan) document.getElementById('inSatuan').value = found.Satuan;
     }
 
-    // RENDER CEKLIS PER ID ORDER
+    // ==========================================
+    // TAB 2: CEK CEPAT (MASTER BARANG)
+    // ==========================================
+    function renderQuickList() {
+      const container = document.getElementById('quickList');
+      if (state.masterBarang.length === 0) {
+        container.innerHTML = '<div class="empty-state">Sheet <strong>Master_Barang</strong> masih kosong.<br><br>Copy-paste daftar barang Anda ke Google Sheets agar muncul di sini.</div>';
+        return;
+      }
+
+      const katFilter = document.getElementById('quickKategori').value;
+      const keyword = document.getElementById('quickSearch').value.trim().toLowerCase();
+
+      const filtered = state.masterBarang.filter(b => {
+        const nama = String(b.Nama_Barang || '').toLowerCase();
+        const kode = String(b.Kode_Barang || '').toLowerCase();
+        const kat = String(b.Kategori || '').trim();
+        const matchKat = (katFilter === 'ALL') || (kat === katFilter);
+        const matchKey = !keyword || nama.includes(keyword) || kode.includes(keyword);
+        return matchKat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">Barang tidak ditemukan.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((b, idx) => {
+        const key = String(b.Nama_Barang);
+        const isChecked = !!quickSelected[key];
+        const qtyVal = isChecked ? quickSelected[key].qty : 1;
+        const metaParts = [];
+        if (b.Kode_Barang) metaParts.push(`Kode: ${b.Kode_Barang}`);
+        if (b.Kategori) metaParts.push(b.Kategori);
+        if (b.Supplier_Biasa) metaParts.push(`Sup: ${b.Supplier_Biasa}`);
+
+        return `
+          <div class="quick-item ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" class="quick-check" ${isChecked ? 'checked' : ''} onchange="toggleQuickItem('${escapeJs(key)}', this.checked)">
+            <div class="quick-info" onclick="toggleQuickItem('${escapeJs(key)}', ${!isChecked})">
+              <div class="quick-title">${escapeHtml(b.Nama_Barang)}</div>
+              <div class="quick-meta">${escapeHtml(metaParts.join(' • ') || 'Master Barang')}</div>
+            </div>
+            <div class="quick-qty-wrap">
+              <input type="number" min="1" class="quick-qty-input" value="${qtyVal}"
+                onchange="ubahQuickQty('${escapeJs(key)}', this.value)"
+                oninput="ubahQuickQty('${escapeJs(key)}', this.value)">
+              <span style="font-size:0.75rem; color:var(--muted);">${escapeHtml(b.Satuan || 'Pcs')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleQuickItem(namaKey, checked) {
+      if (checked) {
+        const found = state.masterBarang.find(b => String(b.Nama_Barang) === namaKey);
+        if (found) quickSelected[namaKey] = { item: found, qty: (quickSelected[namaKey]?.qty || 1) };
+      } else {
+        delete quickSelected[namaKey];
+      }
+      renderQuickList();
+      updateQuickBar(true);
+    }
+
+    function ubahQuickQty(namaKey, val) {
+      const qty = Math.max(1, Number(val) || 1);
+      const found = state.masterBarang.find(b => String(b.Nama_Barang) === namaKey);
+      if (found) {
+        quickSelected[namaKey] = { item: found, qty: qty };
+        updateQuickBar(true);
+      }
+    }
+
+    function updateQuickBar(isQuickTabActive) {
+      const keys = Object.keys(quickSelected);
+      const bar = document.getElementById('quickFloatingBar');
+      if (isQuickTabActive && keys.length > 0) {
+        bar.style.display = 'block';
+        document.getElementById('quickSelectedCount').textContent = `${keys.length} barang terpilih`;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    async function kirimQuickOrder() {
+      const keys = Object.keys(quickSelected);
+      if (keys.length === 0) return;
+
+      const btn = document.getElementById('btnKirimQuick');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      const items = keys.map(k => {
+        const entry = quickSelected[k];
+        return {
+          namaBarang: entry.item.Nama_Barang,
+          qty: entry.qty,
+          satuan: entry.item.Satuan || 'Pcs',
+          supplier: entry.item.Supplier_Biasa || '',
+          tingkatLaku: 'Lancar',
+          catatan: entry.item.Kode_Barang ? `Kode: ${entry.item.Kode_Barang}` : '',
+          fotoBase64: ''
+        };
+      });
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'add_order_batch',
+            inputOleh: currentUser ? currentUser.Nama : 'Karyawan',
+            items: items
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          showToast(`${result.count} barang masuk ke daftar order!`);
+          quickSelected = {};
+          updateQuickBar(false);
+          await loadData();
+          switchTab('list', document.getElementById('nav-list'));
+        } else {
+          showToast('Error: ' + (result.message || 'Gagal kirim'));
+        }
+      } catch (err) {
+        showToast('Gagal mengirim data.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Kirim ke Orderan';
+      }
+    }
+
+    // ==========================================
+    // TAB 1: DAFTAR CEKLIS PER ID ORDER
+    // ==========================================
     function renderOrders() {
       const statusFilter = document.getElementById('filterStatus').value;
       const supFilter = document.getElementById('filterSupplier').value;
@@ -678,7 +870,6 @@
       }).join('');
     }
 
-    // SISIP BARANG KE ORDER LAMA
     function mulaiSisipOrder(orderId) {
       targetOrderId = orderId;
       document.getElementById('appendOrderIdText').textContent = orderId;
@@ -694,7 +885,6 @@
       renderCart();
     }
 
-    // MODAL EDIT BARANG
     function bukaEditModal(id, row) {
       const item = state.orders.find(o => o.ID === id && o._row === row);
       if (!item) return;
@@ -708,14 +898,11 @@
       document.getElementById('editModal').style.display = 'flex';
     }
 
-    function tutupEditModal() {
-      document.getElementById('editModal').style.display = 'none';
-    }
+    function tutupEditModal() { document.getElementById('editModal').style.display = 'none'; }
 
     async function simpanEditBarang() {
       const btn = document.getElementById('btnSaveEdit');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
       const id = document.getElementById('editId').value;
       const row = Number(document.getElementById('editRow').value);
       const fields = {
@@ -725,10 +912,8 @@
         tingkatLaku: document.getElementById('editLaku').value,
         catatan: document.getElementById('editCatatan').value.trim()
       };
-
       await updateOrder(id, row, fields);
-      btn.disabled = false;
-      btn.textContent = 'Simpan';
+      btn.disabled = false; btn.textContent = 'Simpan';
       tutupEditModal();
       await loadData();
     }
@@ -766,7 +951,7 @@
       }
     }
 
-    // KERANJANG MULTI-BARANG
+    // TAB 3: FORM TAMBAH & KAMERA
     function pilihLaku(btn) {
       document.querySelectorAll('.laku-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -854,8 +1039,7 @@
     async function simpanSemuaOrder() {
       if (cart.length === 0) return;
       const btn = document.getElementById('btnSubmitBatch');
-      btn.disabled = true;
-      btn.textContent = `Mengirim ${cart.length} barang...`;
+      btn.disabled = true; btn.textContent = `Mengirim ${cart.length} barang...`;
 
       try {
         const res = await fetch(API_URL, {
@@ -887,7 +1071,7 @@
       }
     }
 
-    // KELOLA SUPPLIER & KARYAWAN (OWNER)
+    // TAB 5: KELOLA SUPPLIER & KARYAWAN
     function renderManageLists() {
       const supEl = document.getElementById('manageSupList');
       supEl.innerHTML = state.suppliers.length === 0
@@ -967,7 +1151,7 @@
       await loadData();
     }
 
-    // KIRIM WA (GAMBAR NOTA / TEKS)
+    // TAB 4: KIRIM WA (GAMBAR NOTA / TEKS)
     function renderWAGroups() {
       const container = document.getElementById('waContainer');
       const pending = state.orders.filter(o => o.Status === 'Perlu Order' && o.Supplier);
